@@ -181,16 +181,20 @@
       if (!popup || !window.visualViewport) return;
       function movePopupAboveKeyboard() {
         const viewport = window.visualViewport;
+        const visibleTop = viewport.offsetTop;
         const visibleBottom = viewport.offsetTop + viewport.height;
         const popupHeight = popup.getBoundingClientRect().height || 56;
-        popup.style.bottom = 'auto';
-        popup.style.top = `${Math.max(12, visibleBottom - popupHeight - 16)}px`;
+        const popupTop = Math.min(visibleTop + 116, visibleBottom - popupHeight - 12);
+        popup.style.setProperty('top', `${Math.max(12, popupTop)}px`, 'important');
+        popup.style.setProperty('bottom', 'auto', 'important');
+        popup.style.setProperty('left', '50%', 'important');
         if (chooser && chooser.classList.contains('show')) {
           const chooserHeight = chooser.getBoundingClientRect().height || 44;
-          chooser.style.left = '50%';
-          chooser.style.bottom = 'auto';
-          chooser.style.top = `${Math.max(12, visibleBottom - chooserHeight - 16)}px`;
-          chooser.style.transform = 'translate(-50%,0)';
+          const chooserTop = Math.min(visibleTop + 116, visibleBottom - chooserHeight - 12);
+          chooser.style.setProperty('left', '50%', 'important');
+          chooser.style.setProperty('bottom', 'auto', 'important');
+          chooser.style.setProperty('top', `${Math.max(12, chooserTop)}px`, 'important');
+          chooser.style.setProperty('transform', 'translate(-50%,0)', 'important');
         }
       }
       window.visualViewport.addEventListener('resize', movePopupAboveKeyboard);
